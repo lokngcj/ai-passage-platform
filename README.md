@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 企业级 AI 内容创作平台
 
-## Getting Started
+这是一个从零开始构建的企业级 AI 图文内容创作平台。当前仓库处于 MVP 里程碑 1：基础工程已经完成，业务功能将在后续里程碑逐步接入。
 
-First, run the development server:
+## 当前状态
+
+- Next.js App Router + TypeScript
+- Tailwind CSS
+- Prisma + SQLite 本地开发配置
+- ESLint
+- 单用户 mock 创作工作台
+- 三阶段创作流程：标题候选、大纲编辑、Markdown 正文与 mock 配图预览
+- 五个 mock agent：Title、Outline、Writer、ImagePlanner、ImageResolver
+- OpenAI-compatible AIProvider，密钥仅从服务端环境变量读取
+- 标题、大纲和正文生成已迁移到 API 路由，正文阶段支持流式返回 Markdown
+
+## 本地开发
 
 ```bash
+npm install
+npm run prisma:push
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+打开 [http://localhost:3000](http://localhost:3000) 查看页面。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+如需启用真实 AI Provider，在 `.env` 中配置：
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+AI_PROVIDER="openai-compatible"
+AI_API_KEY="..."
+AI_BASE_URL="https://api.openai.com/v1"
+AI_MODEL="gpt-4o-mini"
+AI_TIMEOUT_MS="30000"
+```
 
-## Learn More
+未配置 `AI_API_KEY` 或真实调用失败时，系统会自动回退到 mock workflow。
 
-To learn more about Next.js, take a look at the following resources:
+## 常用命令
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run lint
+npm run build
+npm run prisma:validate
+npm run prisma:push
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 项目文档
 
-## Deploy on Vercel
+- [需求分析](docs/requirements-analysis.md)
+- [方案设计](docs/technical-design.md)
+- [阶段 1 收尾记录](docs/stage-01-closeout.md)
+- [阶段 2 收尾记录](docs/stage-02-closeout.md)
+- [阶段 3 收尾记录](docs/stage-03-closeout.md)
+- [阶段 4 收尾记录](docs/stage-04-closeout.md)
+- [开发记录](docs/development-log.md)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+后续每次修改代码，都需要同步更新相关 Markdown 文档，确保文档和代码保持一致。
